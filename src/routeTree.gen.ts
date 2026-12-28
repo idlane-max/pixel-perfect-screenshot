@@ -10,33 +10,179 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RhRouteImport } from './routes/rh'
+import { Route as TechniqueRouteImport } from './routes/technique'
+import { Route as RhIndexRouteImport } from './routes/rh.index'
+import { Route as RhContactRouteImport } from './routes/rh.contact'
+import { Route as RhCvRouteImport } from './routes/rh.cv'
+import { Route as RhPortfolioRouteImport } from './routes/rh.portfolio'
+import { Route as RhVeilleRouteImport } from './routes/rh.veille'
+import { Route as TechniqueIndexRouteImport } from './routes/technique.index'
+import { Route as TechniqueContactRouteImport } from './routes/technique.contact'
+import { Route as TechniqueCvRouteImport } from './routes/technique.cv'
+import { Route as TechniquePortfolioRouteImport } from './routes/technique.portfolio'
+import { Route as TechniqueVeilleRouteImport } from './routes/technique.veille'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RhRoute = RhRouteImport.update({
+  id: '/rh',
+  path: '/rh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TechniqueRoute = TechniqueRouteImport.update({
+  id: '/technique',
+  path: '/technique',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RhIndexRoute = RhIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RhRoute,
+} as any)
+const RhContactRoute = RhContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => RhRoute,
+} as any)
+const RhCvRoute = RhCvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
+  getParentRoute: () => RhRoute,
+} as any)
+const RhPortfolioRoute = RhPortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => RhRoute,
+} as any)
+const RhVeilleRoute = RhVeilleRouteImport.update({
+  id: '/veille',
+  path: '/veille',
+  getParentRoute: () => RhRoute,
+} as any)
+const TechniqueIndexRoute = TechniqueIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TechniqueRoute,
+} as any)
+const TechniqueContactRoute = TechniqueContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => TechniqueRoute,
+} as any)
+const TechniqueCvRoute = TechniqueCvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
+  getParentRoute: () => TechniqueRoute,
+} as any)
+const TechniquePortfolioRoute = TechniquePortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => TechniqueRoute,
+} as any)
+const TechniqueVeilleRoute = TechniqueVeilleRouteImport.update({
+  id: '/veille',
+  path: '/veille',
+  getParentRoute: () => TechniqueRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/rh': typeof RhRouteWithChildren
+  '/technique': typeof TechniqueRouteWithChildren
+  '/rh/contact': typeof RhContactRoute
+  '/rh/cv': typeof RhCvRoute
+  '/rh/portfolio': typeof RhPortfolioRoute
+  '/rh/veille': typeof RhVeilleRoute
+  '/technique/contact': typeof TechniqueContactRoute
+  '/technique/cv': typeof TechniqueCvRoute
+  '/technique/portfolio': typeof TechniquePortfolioRoute
+  '/technique/veille': typeof TechniqueVeilleRoute
+  '/rh/': typeof RhIndexRoute
+  '/technique/': typeof TechniqueIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/rh/contact': typeof RhContactRoute
+  '/rh/cv': typeof RhCvRoute
+  '/rh/portfolio': typeof RhPortfolioRoute
+  '/rh/veille': typeof RhVeilleRoute
+  '/technique/contact': typeof TechniqueContactRoute
+  '/technique/cv': typeof TechniqueCvRoute
+  '/technique/portfolio': typeof TechniquePortfolioRoute
+  '/technique/veille': typeof TechniqueVeilleRoute
+  '/rh': typeof RhIndexRoute
+  '/technique': typeof TechniqueIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/rh': typeof RhRouteWithChildren
+  '/technique': typeof TechniqueRouteWithChildren
+  '/rh/contact': typeof RhContactRoute
+  '/rh/cv': typeof RhCvRoute
+  '/rh/portfolio': typeof RhPortfolioRoute
+  '/rh/veille': typeof RhVeilleRoute
+  '/technique/contact': typeof TechniqueContactRoute
+  '/technique/cv': typeof TechniqueCvRoute
+  '/technique/portfolio': typeof TechniquePortfolioRoute
+  '/technique/veille': typeof TechniqueVeilleRoute
+  '/rh/': typeof RhIndexRoute
+  '/technique/': typeof TechniqueIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/rh'
+    | '/technique'
+    | '/rh/contact'
+    | '/rh/cv'
+    | '/rh/portfolio'
+    | '/rh/veille'
+    | '/technique/contact'
+    | '/technique/cv'
+    | '/technique/portfolio'
+    | '/technique/veille'
+    | '/rh/'
+    | '/technique/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/rh/contact'
+    | '/rh/cv'
+    | '/rh/portfolio'
+    | '/rh/veille'
+    | '/technique/contact'
+    | '/technique/cv'
+    | '/technique/portfolio'
+    | '/technique/veille'
+    | '/rh'
+    | '/technique'
+  id:
+    | '__root__'
+    | '/'
+    | '/rh'
+    | '/technique'
+    | '/rh/contact'
+    | '/rh/cv'
+    | '/rh/portfolio'
+    | '/rh/veille'
+    | '/technique/contact'
+    | '/technique/cv'
+    | '/technique/portfolio'
+    | '/technique/veille'
+    | '/rh/'
+    | '/technique/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RhRoute: typeof RhRouteWithChildren
+  TechniqueRoute: typeof TechniqueRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +194,135 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rh': {
+      id: '/rh'
+      path: '/rh'
+      fullPath: '/rh'
+      preLoaderRoute: typeof RhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/technique': {
+      id: '/technique'
+      path: '/technique'
+      fullPath: '/technique'
+      preLoaderRoute: typeof TechniqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rh/': {
+      id: '/rh/'
+      path: '/'
+      fullPath: '/rh/'
+      preLoaderRoute: typeof RhIndexRouteImport
+      parentRoute: typeof RhRoute
+    }
+    '/rh/contact': {
+      id: '/rh/contact'
+      path: '/contact'
+      fullPath: '/rh/contact'
+      preLoaderRoute: typeof RhContactRouteImport
+      parentRoute: typeof RhRoute
+    }
+    '/rh/cv': {
+      id: '/rh/cv'
+      path: '/cv'
+      fullPath: '/rh/cv'
+      preLoaderRoute: typeof RhCvRouteImport
+      parentRoute: typeof RhRoute
+    }
+    '/rh/portfolio': {
+      id: '/rh/portfolio'
+      path: '/portfolio'
+      fullPath: '/rh/portfolio'
+      preLoaderRoute: typeof RhPortfolioRouteImport
+      parentRoute: typeof RhRoute
+    }
+    '/rh/veille': {
+      id: '/rh/veille'
+      path: '/veille'
+      fullPath: '/rh/veille'
+      preLoaderRoute: typeof RhVeilleRouteImport
+      parentRoute: typeof RhRoute
+    }
+    '/technique/': {
+      id: '/technique/'
+      path: '/'
+      fullPath: '/technique/'
+      preLoaderRoute: typeof TechniqueIndexRouteImport
+      parentRoute: typeof TechniqueRoute
+    }
+    '/technique/contact': {
+      id: '/technique/contact'
+      path: '/contact'
+      fullPath: '/technique/contact'
+      preLoaderRoute: typeof TechniqueContactRouteImport
+      parentRoute: typeof TechniqueRoute
+    }
+    '/technique/cv': {
+      id: '/technique/cv'
+      path: '/cv'
+      fullPath: '/technique/cv'
+      preLoaderRoute: typeof TechniqueCvRouteImport
+      parentRoute: typeof TechniqueRoute
+    }
+    '/technique/portfolio': {
+      id: '/technique/portfolio'
+      path: '/portfolio'
+      fullPath: '/technique/portfolio'
+      preLoaderRoute: typeof TechniquePortfolioRouteImport
+      parentRoute: typeof TechniqueRoute
+    }
+    '/technique/veille': {
+      id: '/technique/veille'
+      path: '/veille'
+      fullPath: '/technique/veille'
+      preLoaderRoute: typeof TechniqueVeilleRouteImport
+      parentRoute: typeof TechniqueRoute
+    }
   }
 }
 
+interface RhRouteChildren {
+  RhContactRoute: typeof RhContactRoute
+  RhCvRoute: typeof RhCvRoute
+  RhPortfolioRoute: typeof RhPortfolioRoute
+  RhVeilleRoute: typeof RhVeilleRoute
+  RhIndexRoute: typeof RhIndexRoute
+}
+
+const RhRouteChildren: RhRouteChildren = {
+  RhContactRoute: RhContactRoute,
+  RhCvRoute: RhCvRoute,
+  RhPortfolioRoute: RhPortfolioRoute,
+  RhVeilleRoute: RhVeilleRoute,
+  RhIndexRoute: RhIndexRoute,
+}
+
+const RhRouteWithChildren = RhRoute._addFileChildren(RhRouteChildren)
+
+interface TechniqueRouteChildren {
+  TechniqueContactRoute: typeof TechniqueContactRoute
+  TechniqueCvRoute: typeof TechniqueCvRoute
+  TechniquePortfolioRoute: typeof TechniquePortfolioRoute
+  TechniqueVeilleRoute: typeof TechniqueVeilleRoute
+  TechniqueIndexRoute: typeof TechniqueIndexRoute
+}
+
+const TechniqueRouteChildren: TechniqueRouteChildren = {
+  TechniqueContactRoute: TechniqueContactRoute,
+  TechniqueCvRoute: TechniqueCvRoute,
+  TechniquePortfolioRoute: TechniquePortfolioRoute,
+  TechniqueVeilleRoute: TechniqueVeilleRoute,
+  TechniqueIndexRoute: TechniqueIndexRoute,
+}
+
+const TechniqueRouteWithChildren = TechniqueRoute._addFileChildren(
+  TechniqueRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RhRoute: RhRouteWithChildren,
+  TechniqueRoute: TechniqueRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

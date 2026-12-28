@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack file routes for the landing and RH/technical journeys, with shared presentation in src/components; each journey has directly accessible content pages.
+- Simulate the portal scene with CSS only, to avoid heavy media or 3D runtime dependencies.
+- Keep the portfolio static and contact via direct email/social links; persistent services are unnecessary for the requested MVP.
