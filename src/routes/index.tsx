@@ -52,7 +52,7 @@ function Home() {
         </div>
         <span className="scene-coordinate" aria-hidden="true">48°51′ N — 2°21′ E / PARIS</span>
       </section>
-      <div className="skip-area"><span>Vous préférez aller à l’essentiel ?</span><Link to="/rh">Passer à mon profil <ArrowRight size={15} /></Link></div>
+      <div className="skip-area"><span>Vous préférez aller à l’essentiel ?</span><Link to="/rh">Passer <ArrowRight size={15} /></Link></div>
       <div className="landing-bottom"><span><ShieldCheck size={15} /> Bachelor 3 · Paris Ynov Campus</span><span className="tiny-square" /><span>La curiosité comme point de départ.</span></div>
     </main>
     <footer className="landing-footer"><span>© {new Date().getFullYear()} Dilane ESSOH</span><span><Leaf size={13} /> Site pensé pour rester léger : peu d’images, peu de scripts, animations limitées.</span><a href="https://github.com/idlane-max" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a></footer>
